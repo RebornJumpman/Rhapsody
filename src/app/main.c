@@ -455,6 +455,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR command_line, 
     MSG message;
     BOOL result;
     (void)previous;
+    CreateMutexW(NULL, FALSE, L"RhapsodyEditorMutex");
 
     enable_dpi_awareness();
     dpi = system_dpi();
