@@ -7,7 +7,7 @@
 *AI Disclosure: This app was built under human direction using Claude and Codex.  If you don't like it, that is fine.  Just don't use it.*
 
 ## Screenshots
-
+![](screenshots/win2k_vm.png)
 
 ## Features
 Rhapsody brings proper markdown editing support Windows 2000 and Windows XP including:
