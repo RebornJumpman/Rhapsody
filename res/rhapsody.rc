@@ -1,0 +1,220 @@
+#include <windows.h>
+#include "resource.h"
+#include "version.h"
+
+1 24 "res/rhapsody.manifest"
+IDI_RHAPSODY ICON "res/rhapsody.ico"
+IDI_RHAPSODY_SMALL ICON "res/rhapsody-small.ico"
+IDI_RHAPSODY_ABOUT ICON "res/rhapsody-about.ico"
+IDR_LICENSE RCDATA "LICENSE.txt"
+IDR_MD4C_NOTICE RCDATA "third_party/md4c/LICENSE.md"
+IDR_STB_NOTICE RCDATA "third_party/stb/LICENSE"
+IDR_MINIZ_NOTICE RCDATA "third_party/miniz/LICENSE"
+IDB_REFRESH_TREE BITMAP "res/refresh.bmp"
+IDB_FIND_ZOOM BITMAP "res/zoom.bmp"
+
+1 VERSIONINFO
+FILEVERSION RHAPSODY_VERSION_NUMBERS
+PRODUCTVERSION RHAPSODY_VERSION_NUMBERS
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Rhapsody Markdown Editor"
+            VALUE "FileVersion", RHAPSODY_VERSION
+            VALUE "ProductName", "Rhapsody"
+            VALUE "ProductVersion", RHAPSODY_VERSION
+            VALUE "LegalCopyright", RHAPSODY_COPYRIGHT
+            VALUE "OriginalFilename", "Rhapsody.exe"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
+
+IDR_ABOUT DIALOG 0, 0, 351, 212
+STYLE DS_MODALFRAME | DS_CENTER | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About Rhapsody"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    CONTROL "", IDC_ABOUT_ICON, "Static", SS_ICON | SS_REALSIZEIMAGE, 16, 17, 24, 22
+    LTEXT "Rhapsody: A modern Win32 markdown editor built for Windows 2000 and XP.", -1, 53, 13, 285, 19
+    LTEXT "Version " RHAPSODY_VERSION, -1, 53, 35, 285, 10
+    LTEXT "", IDC_ABOUT_OS, 53, 52, 285, 11
+    LTEXT RHAPSODY_COPYRIGHT, -1, 53, 72, 285, 10
+    LTEXT "Inspired by Marktext (https://marktext.me)", -1, 53, 83, 285, 10
+    LTEXT "This product is licensed to:", -1, 53, 112, 285, 10
+    LTEXT "", IDC_ABOUT_USER, 53, 124, 285, 19, SS_NOPREFIX
+    CONTROL "", -1, "Static", SS_ETCHEDHORZ, 53, 153, 285, 1
+    LTEXT "Physical memory available to Windows:", -1, 53, 161, 185, 10
+    RTEXT "", IDC_ABOUT_MEMORY, 240, 161, 98, 10
+    LTEXT "System resources:", -1, 53, 176, 185, 10
+    RTEXT "", IDC_ABOUT_FREE, 240, 176, 98, 10
+    DEFPUSHBUTTON "OK", IDOK, 282, 193, 56, 14
+END
+
+IDR_FOLDER DIALOG 0, 0, 244, 61
+STYLE DS_MODALFRAME | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Change Folder"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "&Folder path", -1, 7, 7, 230, 9
+    EDITTEXT IDC_FOLDER_NAME, 7, 19, 174, 13, ES_AUTOHSCROLL | WS_TABSTOP
+    PUSHBUTTON "&Browse...", IDC_FOLDER_BROWSE, 187, 19, 50, 13
+    DEFPUSHBUTTON "OK", IDOK, 130, 41, 50, 14
+    PUSHBUTTON "Cancel", IDCANCEL, 187, 41, 50, 14
+END
+
+IDR_PRINT_PROGRESS DIALOG 0, 0, 154, 43
+STYLE DS_MODALFRAME | DS_CENTER | DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Print"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "Sending document to the printer...", -1, 7, 7, 140, 10
+    DEFPUSHBUTTON "Cancel", IDCANCEL, 97, 22, 50, 14
+END
+
+IDR_MENU MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New\tCtrl+N", IDM_NEW
+        MENUITEM "&Open...\tCtrl+O", IDM_OPEN
+        MENUITEM "&Save\tCtrl+S", IDM_SAVE
+        MENUITEM "Save &As...\tCtrl+Shift+S", IDM_SAVE_AS
+        POPUP "&Export"
+        BEGIN
+            MENUITEM "&HTML (embed images)...", IDM_EXPORT_HTML
+            MENUITEM "HTML (&copy images)...", IDM_EXPORT_HTML_ASSETS
+            MENUITEM "&PDF...", IDM_EXPORT_PDF
+        END
+        MENUITEM "&Print...\tCtrl+P", IDM_PRINT
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit\tAlt+F4", IDM_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "&Undo\tCtrl+Z", IDM_UNDO, GRAYED
+        MENUITEM "&Redo\tCtrl+Y", IDM_REDO, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", IDM_CUT, GRAYED
+        MENUITEM "&Copy\tCtrl+C", IDM_COPY, GRAYED
+        MENUITEM "&Paste\tCtrl+V", IDM_PASTE
+        MENUITEM "&Delete\tDel", IDM_DELETE, GRAYED
+        MENUITEM "Select &All\tCtrl+A", IDM_SELECT_ALL
+        MENUITEM SEPARATOR
+        MENUITEM "&Find...\tCtrl+F", IDM_FIND
+        MENUITEM "Find &Next\tF3", IDM_FIND_NEXT
+        MENUITEM "Find Pre&vious\tShift+F3", IDM_FIND_PREVIOUS
+        MENUITEM "Re&place...\tCtrl+H", IDM_REPLACE
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Source", IDM_SOURCE
+        MENUITEM "&Rendered", IDM_RENDERED, CHECKED
+        MENUITEM "Re&ader", IDM_READER
+        MENUITEM SEPARATOR
+        MENUITEM "Zoom &In\tCtrl +", IDM_ZOOM_IN
+        MENUITEM "Zoom &Out\tCtrl -", IDM_ZOOM_OUT
+        MENUITEM SEPARATOR
+        MENUITEM "&Wrap Lines", IDM_WRAP, CHECKED
+        MENUITEM "&Typewriter Mode\tCtrl+Shift+T", IDM_TYPEWRITER
+        MENUITEM "&Focus Mode\tCtrl+Shift+F", IDM_FOCUS_MODE
+        MENUITEM SEPARATOR
+        MENUITEM "File &Tree\tCtrl+T", IDM_FILE_TREE
+        MENUITEM "Change &Folder...", IDM_CHANGE_FOLDER
+        MENUITEM "Refres&h File Tree\tF5", IDM_REFRESH_TREE, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "Switch &focus\tF6", IDM_NEXT_PANE
+    END
+    POPUP "&Dialect"
+    BEGIN
+        MENUITEM "&CommonMark", IDM_COMMONMARK
+        MENUITEM "&GitHub Flavored Markdown", IDM_GFM, CHECKED
+        MENUITEM "&Pandoc subset", IDM_PANDOC
+    END
+    POPUP "F&ormat"
+    BEGIN
+        POPUP "&Heading"
+        BEGIN
+            MENUITEM "Heading &1\tCtrl+1", IDM_HEADING_1
+            MENUITEM "Heading &2\tCtrl+2", IDM_HEADING_2
+            MENUITEM "Heading &3\tCtrl+3", IDM_HEADING_3
+            MENUITEM "Heading &4\tCtrl+4", IDM_HEADING_4
+            MENUITEM "Heading &5\tCtrl+5", IDM_HEADING_5
+            MENUITEM "Heading &6\tCtrl+6", IDM_HEADING_6
+        END
+        MENUITEM "&Bulleted List\tCtrl+Shift+U", IDM_BULLETS
+        MENUITEM "&Numbered List\tCtrl+Shift+O", IDM_NUMBERS
+        MENUITEM "&Quote\tCtrl+Shift+Q", IDM_QUOTE
+        MENUITEM "Fenced Code Bloc&k\tCtrl+Shift+C", IDM_FENCE
+        MENUITEM SEPARATOR
+        MENUITEM "B&old\tCtrl+B", IDM_BOLD
+        MENUITEM "&Italic\tCtrl+I", IDM_ITALIC
+        MENUITEM "Inline &Code\tCtrl+E", IDM_INLINE_CODE
+        MENUITEM "&Link\tCtrl+K", IDM_LINK
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About Rhapsody", IDM_ABOUT
+        MENUITEM "&Diagnostics", IDM_DIAGNOSTICS
+        POPUP "&Licenses"
+        BEGIN
+            MENUITEM "&Rhapsody", IDM_LICENSE
+            POPUP "&Third party notices"
+            BEGIN
+                MENUITEM "&md4c", IDM_NOTICES
+                MENUITEM "&stb", IDM_STB_NOTICE
+                MENUITEM "m&iniz", IDM_MINIZ_NOTICE
+            END
+        END
+    END
+END
+
+IDR_ACCELERATOR ACCELERATORS
+BEGIN
+    VK_F6,  IDM_NEXT_PANE, VIRTKEY
+    "N", IDM_NEW, VIRTKEY, CONTROL
+    "O", IDM_OPEN, VIRTKEY, CONTROL
+    "S", IDM_SAVE_AS, VIRTKEY, CONTROL, SHIFT
+    "S", IDM_SAVE, VIRTKEY, CONTROL
+    "P", IDM_PRINT, VIRTKEY, CONTROL
+    "Z", IDM_UNDO, VIRTKEY, CONTROL
+    "Y", IDM_REDO, VIRTKEY, CONTROL
+    "X", IDM_CUT, VIRTKEY, CONTROL
+    "C", IDM_COPY, VIRTKEY, CONTROL
+    "V", IDM_PASTE, VIRTKEY, CONTROL
+    "A", IDM_SELECT_ALL, VIRTKEY, CONTROL
+    "F", IDM_FIND, VIRTKEY, CONTROL
+    "H", IDM_REPLACE, VIRTKEY, CONTROL
+    VK_F3, IDM_FIND_NEXT, VIRTKEY
+    VK_F3, IDM_FIND_PREVIOUS, VIRTKEY, SHIFT
+    "1", IDM_HEADING_1, VIRTKEY, CONTROL
+    "2", IDM_HEADING_2, VIRTKEY, CONTROL
+    "3", IDM_HEADING_3, VIRTKEY, CONTROL
+    "4", IDM_HEADING_4, VIRTKEY, CONTROL
+    "5", IDM_HEADING_5, VIRTKEY, CONTROL
+    "6", IDM_HEADING_6, VIRTKEY, CONTROL
+    "U", IDM_BULLETS, VIRTKEY, CONTROL, SHIFT
+    "O", IDM_NUMBERS, VIRTKEY, CONTROL, SHIFT
+    "Q", IDM_QUOTE, VIRTKEY, CONTROL, SHIFT
+    "C", IDM_FENCE, VIRTKEY, CONTROL, SHIFT
+    "B", IDM_BOLD, VIRTKEY, CONTROL
+    "I", IDM_ITALIC, VIRTKEY, CONTROL
+    "E", IDM_INLINE_CODE, VIRTKEY, CONTROL
+    "K", IDM_LINK, VIRTKEY, CONTROL
+    "T", IDM_FILE_TREE, VIRTKEY, CONTROL
+    "T", IDM_TYPEWRITER, VIRTKEY, CONTROL, SHIFT
+    "F", IDM_FOCUS_MODE, VIRTKEY, CONTROL, SHIFT
+    VK_OEM_PLUS, IDM_ZOOM_IN, VIRTKEY, CONTROL, SHIFT
+    VK_OEM_MINUS, IDM_ZOOM_OUT, VIRTKEY, CONTROL
+    VK_F5, IDM_REFRESH_TREE, VIRTKEY
+END
