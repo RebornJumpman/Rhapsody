@@ -2,7 +2,7 @@
 ---
 ## Description
 
-**Rhapsody** is a native 32-bit Markdown editor for Windows 2000 SP4 and later.  It is inspired by the [MarkText markdown editor](https://marktext.me), and is designed to be lightweight and resource efficient typically using less than 3 MB of RAM while in use.
+**Rhapsody** is a native 32-bit Markdown editor for Windows 2000 SP4 and later.  It is inspired by the [MarkText markdown editor](https://marktext.me), and is designed to be lightweight and resource efficient typically using less than 3 MB of RAM while in use.  Download the latest installer under **Releases**.
 
 *AI Disclosure: This app was built under human direction using Claude and Codex.  If you don't like it, that is fine.  Just don't use it.*
 
